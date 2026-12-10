@@ -7,7 +7,7 @@ semantic_matcher = SemanticSkillMatcher()
 def analyze_skill_gap(
     student_skills,
     required_skills,
-    semantic_threshold=0.65
+    semantic_threshold=0.50
 ):
     """
     Compare the skills found in a resume
