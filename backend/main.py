@@ -17,7 +17,7 @@ from backend.nlp.resume_parser import extract_resume_text
 from backend.nlp.skill_extractor import extract_skills
 from backend.nlp.evidence_analyzer import analyze_skill_evidence
 from backend.nlp.semantic_matcher import SemanticSkillMatcher
-
+from backend.ai_resume.resume_analyzer import analyze_resume as analyze_resume_with_gemini
 
 # =========================================================
 # SKILL ENGINE
@@ -205,7 +205,12 @@ async def analyze_resume(
         resume_text,
         student_skills
     )
+    # GEMINI RESUME INTELLIGENCE
 
+    gemini_analysis = analyze_resume_with_gemini(
+        resume_text,
+        role
+    )   
 
     # =====================================================
     # CREATE STUDENT RECORD
@@ -344,8 +349,8 @@ async def analyze_resume(
         ),
 
         "skill_evidence": skill_evidence,
-    "semantic_analysis": semantic_analysis
-
+        "semantic_analysis": semantic_analysis,
+        "gemini_analysis": gemini_analysis
     }
 
 

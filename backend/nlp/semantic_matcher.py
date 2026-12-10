@@ -1,17 +1,29 @@
-from sentence_transformers import SentenceTransformer, util
+
+try:
+    from sentence_transformers import SentenceTransformer, util
+    SEMANTIC_AVAILABLE = True
+
+except (ImportError, OSError):
+    SentenceTransformer = None
+    util = None
+    SEMANTIC_AVAILABLE = False
 
 
 class SemanticSkillMatcher:
 
     def __init__(self):
-        # Pre-trained semantic NLP model
-        self.model = SentenceTransformer("all-MiniLM-L6-v2")
+        self.model = None
 
-    # --------------------------------------------------
-    # CALCULATE SEMANTIC SIMILARITY
-    # --------------------------------------------------
+        if SEMANTIC_AVAILABLE:
+            try:
+                self.model = SentenceTransformer("all-MiniLM-L6-v2")
+            except (ImportError, OSError, RuntimeError):
+                self.model = None
 
     def similarity(self, skill1, skill2):
+
+        if self.model is None:
+            return 0.0
 
         embeddings = self.model.encode(
             [skill1, skill2],
@@ -25,10 +37,6 @@ class SemanticSkillMatcher:
 
         return float(score.item())
 
-    # --------------------------------------------------
-    # HYBRID SKILL ANALYSIS
-    # --------------------------------------------------
-
     def analyze_skills(
         self,
         candidate_skills,
@@ -40,43 +48,35 @@ class SemanticSkillMatcher:
         semantic_relations = []
         unmatched_skills = []
 
+        candidate_lookup = {
+            skill.lower(): skill
+            for skill in candidate_skills
+        }
+
         for required in required_skills:
 
-            # ------------------------------------------
-            # 1. EXACT MATCH
-            # ------------------------------------------
+            matched_skill = candidate_lookup.get(required.lower())
 
-            if required in candidate_skills:
-
+            if matched_skill:
                 exact_matches.append({
                     "required_skill": required,
-                    "matched_skill": required,
+                    "matched_skill": matched_skill,
                     "similarity": 1.0
                 })
-
                 continue
-
-            # ------------------------------------------
-            # 2. FIND BEST SEMANTIC MATCH
-            # ------------------------------------------
 
             best_candidate = None
             best_score = 0.0
 
-            for candidate in candidate_skills:
+            if self.model is not None:
 
-                score = self.similarity(
-                    candidate,
-                    required
-                )
+                for candidate in candidate_skills:
 
-                if score > best_score:
-                    best_score = score
-                    best_candidate = candidate
+                    score = self.similarity(candidate, required)
 
-            # ------------------------------------------
-            # 3. CLASSIFY SEMANTIC RELATION
-            # ------------------------------------------
+                    if score > best_score:
+                        best_score = score
+                        best_candidate = candidate
 
             if best_score >= semantic_threshold:
 
@@ -100,10 +100,6 @@ class SemanticSkillMatcher:
             "unmatched_skills": unmatched_skills
         }
 
-    # --------------------------------------------------
-    # BACKWARD-COMPATIBLE MATCH FUNCTION
-    # --------------------------------------------------
-
     def match_skills(
         self,
         candidate_skills,
@@ -117,35 +113,34 @@ class SemanticSkillMatcher:
 
             for required in required_skills:
 
-                score = self.similarity(
-                    candidate,
-                    required
-                )
-
-                if score >= threshold:
+                if candidate.lower() == required.lower():
 
                     matches.append({
                         "candidate_skill": candidate,
                         "required_skill": required,
-                        "similarity": round(score, 3)
+                        "similarity": 1.0
                     })
+
+                elif self.model is not None:
+
+                    score = self.similarity(candidate, required)
+
+                    if score >= threshold:
+
+                        matches.append({
+                            "candidate_skill": candidate,
+                            "required_skill": required,
+                            "similarity": round(score, 3)
+                        })
 
         return matches
 
-
-# ------------------------------------------------------
-# DIRECT TEST
-# ------------------------------------------------------
 
 if __name__ == "__main__":
 
     matcher = SemanticSkillMatcher()
 
-    candidate_skills = [
-        "Python",
-        "PyTorch",
-        "SQL"
-    ]
+    candidate_skills = ["Python", "PyTorch", "SQL"]
 
     required_skills = [
         "Python",
@@ -154,38 +149,11 @@ if __name__ == "__main__":
         "SQL"
     ]
 
-    analysis = matcher.analyze_skills(
+    print("Semantic matching available:", matcher.model is not None)
+
+    result = matcher.analyze_skills(
         candidate_skills,
         required_skills
     )
 
-    print("\n==============================")
-    print("     HYBRID SEMANTIC TEST")
-    print("==============================")
-
-    print("\nEXACT MATCHES:")
-
-    for item in analysis["exact_matches"]:
-        print(
-            f"{item['matched_skill']} "
-            f"→ {item['required_skill']} "
-            f"= {item['similarity']}"
-        )
-
-    print("\nSEMANTIC RELATIONS:")
-
-    for item in analysis["semantic_relations"]:
-        print(
-            f"{item['related_skill']} "
-            f"→ {item['required_skill']} "
-            f"= {item['similarity']}"
-        )
-
-    print("\nUNMATCHED / LOW SIMILARITY:")
-
-    for item in analysis["unmatched_skills"]:
-        print(
-            f"{item['required_skill']} "
-            f"← best candidate: {item['best_candidate']} "
-            f"= {item['similarity']}"
-        )
+    print(result)

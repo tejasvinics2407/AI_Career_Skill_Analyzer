@@ -1,4 +1,5 @@
-import pymupdf
+
+from pypdf import PdfReader
 from docx import Document
 
 
@@ -7,14 +8,12 @@ def extract_text_from_pdf(file_path):
     Extract text from a PDF resume.
     """
 
+    reader = PdfReader(file_path)
+
     text = ""
 
-    document = pymupdf.open(file_path)
-
-    for page in document:
-        text += page.get_text()
-
-    document.close()
+    for page in reader.pages:
+        text += page.extract_text() or ""
 
     return text
 
