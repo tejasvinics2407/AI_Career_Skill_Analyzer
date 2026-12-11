@@ -5,8 +5,9 @@ import networkx as nx
 import plotly.graph_objects as go
 
 from backend.engine.domain_database import (
-    get_domains,
-    get_roles
+    get_all_domains,
+    get_all_roles,
+    get_all_role_requirements
 )
 
 
@@ -115,14 +116,14 @@ with col1:
 
 with col2:
     domain = st.selectbox(
-        "🌐 Select your career domain",
-        get_domains()
-    )
+    "🌐 Select your career domain",
+    get_all_domains()
+)
 
-    role = st.selectbox(
-        "🎯 Select your target career role",
-        get_roles(domain)
-    )
+role = st.selectbox(
+    "🎯 Select your target career role",
+    get_all_roles(domain)
+)
 
 st.write("")
 
@@ -156,8 +157,12 @@ if st.button(
                 }
 
                 data = {
-                    "role": role
-                }
+                    "role": role,
+                    "domain": domain
+            }
+
+                if st.session_state.student_id is not None:
+                    data["student_id"] = st.session_state.student_id
 
                 response = requests.post(
                     f"{BACKEND_URL}/analyze",
@@ -455,7 +460,9 @@ if st.session_state.analysis_result is not None:
     # SEMANTICALLY RELATED SKILLS
     # -----------------------------------------------------
 
-    st.subheader("🔗 Semantically Related Skills")
+    st.subheader(
+        "🔗 Semantically Related Skills"
+    )
 
     if skills_semantically_related:
 
@@ -473,6 +480,7 @@ if st.session_state.analysis_result is not None:
             )
 
     else:
+
         st.info(
             "No strong semantic relationships detected."
         )
@@ -930,6 +938,7 @@ if st.session_state.analysis_result is not None:
             selected_answer = st.radio(
                 "Select your answer:",
                 question["options"],
+                index=None,
                 key=(
                     f"{assessment_skill}_"
                     f"question_{index}"
@@ -939,7 +948,6 @@ if st.session_state.analysis_result is not None:
             user_answers.append(
                 selected_answer
             )
-
 
         # -------------------------------------------------
         # SUBMIT ASSESSMENT
@@ -1127,32 +1135,3 @@ if st.session_state.analysis_result is not None:
                 st.write(
                     f"⚠️ {skill}"
                 )
-
-
-    # =====================================================
-    # GEMINI RESUME INTELLIGENCE
-    # =====================================================
-
-    st.divider()
-
-    st.header(
-        "🤖 Gemini Resume Intelligence"
-    )
-
-    gemini_analysis = (
-        st.session_state.analysis_result.get(
-            "gemini_analysis"
-        )
-    )
-
-    if gemini_analysis:
-
-        st.markdown(
-            gemini_analysis
-        )
-
-    else:
-
-        st.info(
-            "Gemini resume analysis is not available yet."
-        )
