@@ -1,5 +1,12 @@
 
-from sentence_transformers import SentenceTransformer, util
+try:
+    from sentence_transformers import SentenceTransformer, util
+    SEMANTIC_AVAILABLE = True
+
+except (ImportError, OSError):
+    SentenceTransformer = None
+    util = None
+    SEMANTIC_AVAILABLE = False
 
 
 class SemanticSkillMatcher:
@@ -9,12 +16,18 @@ class SemanticSkillMatcher:
     """
 
     def __init__(self, model_name="all-MiniLM-L6-v2"):
-        # Load the pretrained model once and reuse it.
-        self.model = SentenceTransformer(model_name)
+        self.model = None
+
+        if SEMANTIC_AVAILABLE:
+            try:
+                self.model = SentenceTransformer(model_name)
+            except (ImportError, OSError, RuntimeError):
+                self.model = None
 
     def similarity(self, skill1, skill2):
         """Return cosine similarity between two skills."""
-        if not skill1 or not skill2:
+
+        if not skill1 or not skill2 or self.model is None:
             return 0.0
 
         embeddings = self.model.encode(
@@ -34,10 +47,8 @@ class SemanticSkillMatcher:
         """
         Classify requirements as exact matches, related skills,
         or unmatched requirements.
-
-        Semantic relations indicate similarity, not proof of
-        practical experience or qualification.
         """
+
         candidate_skills = list(candidate_skills or [])
         required_skills = list(required_skills or [])
 
@@ -45,21 +56,13 @@ class SemanticSkillMatcher:
         semantic_relations = []
         unmatched_skills = []
 
-        # Case-insensitive exact lookup.
         candidate_lookup = {
-            str(skill).strip().casefold(): skill
+            str(skill).strip().casefold(): str(skill).strip()
             for skill in candidate_skills
             if str(skill).strip()
         }
 
-        # Preserve the original candidate skill for reporting.
-        valid_candidates = [
-            str(skill).strip()
-            for skill in candidate_skills
-            if str(skill).strip()
-        ]
-
-        # Find requirements that need semantic comparison.
+        valid_candidates = list(candidate_lookup.values())
         pending_requirements = []
 
         for required in required_skills:
@@ -72,15 +75,19 @@ class SemanticSkillMatcher:
 
             if exact_key in candidate_lookup:
                 exact_matches.append({
-                    "required_skill": required,
+                    "required_skill": required_text,
                     "matched_skill": candidate_lookup[exact_key],
                     "similarity": 1.0
                 })
             else:
                 pending_requirements.append(required_text)
 
-        # Encode each skill only once for this analysis.
-        if valid_candidates and pending_requirements:
+        # Semantic comparison is optional.
+        if (
+            self.model is not None
+            and valid_candidates
+            and pending_requirements
+        ):
             candidate_embeddings = self.model.encode(
                 valid_candidates,
                 convert_to_tensor=True
@@ -91,7 +98,6 @@ class SemanticSkillMatcher:
                 convert_to_tensor=True
             )
 
-            # Compare all candidate skills against all requirements.
             similarity_matrix = util.cos_sim(
                 required_embeddings,
                 candidate_embeddings
@@ -117,7 +123,6 @@ class SemanticSkillMatcher:
                     })
 
         else:
-            # No candidate skills available for comparison.
             for required in pending_requirements:
                 unmatched_skills.append({
                     "required_skill": required,
@@ -138,28 +143,42 @@ class SemanticSkillMatcher:
         threshold=0.55
     ):
         """Backward-compatible function returning skill pairs."""
-        candidate_skills = list(candidate_skills or [])
-        required_skills = list(required_skills or [])
 
         candidates = [
             str(skill).strip()
-            for skill in candidate_skills
+            for skill in (candidate_skills or [])
             if str(skill).strip()
         ]
+
         requirements = [
             str(skill).strip()
-            for skill in required_skills
+            for skill in (required_skills or [])
             if str(skill).strip()
         ]
 
         if not candidates or not requirements:
             return []
 
-        # Batch encode instead of calling the model for every pair.
+        matches = []
+
+        # Exact matching works even without the semantic model.
+        for candidate in candidates:
+            for required in requirements:
+                if candidate.casefold() == required.casefold():
+                    matches.append({
+                        "candidate_skill": candidate,
+                        "required_skill": required,
+                        "similarity": 1.0
+                    })
+
+        if self.model is None:
+            return matches
+
         candidate_embeddings = self.model.encode(
             candidates,
             convert_to_tensor=True
         )
+
         required_embeddings = self.model.encode(
             requirements,
             convert_to_tensor=True
@@ -170,10 +189,12 @@ class SemanticSkillMatcher:
             required_embeddings
         )
 
-        matches = []
-
         for i, candidate in enumerate(candidates):
             for j, required in enumerate(requirements):
+
+                if candidate.casefold() == required.casefold():
+                    continue
+
                 score = float(matrix[i][j].item())
 
                 if score >= threshold:
@@ -190,6 +211,7 @@ if __name__ == "__main__":
     matcher = SemanticSkillMatcher()
 
     candidate_skills = ["Python", "PyTorch", "SQL"]
+
     required_skills = [
         "Python",
         "Machine Learning",
@@ -197,33 +219,12 @@ if __name__ == "__main__":
         "SQL"
     ]
 
-    analysis = matcher.analyze_skills(
+    print("Semantic matching available:", matcher.model is not None)
+
+    result = matcher.analyze_skills(
         candidate_skills,
         required_skills
     )
 
     print("\n=== HYBRID SEMANTIC SKILL ANALYSIS ===")
-
-    print("\nEXACT MATCHES:")
-    for item in analysis["exact_matches"]:
-        print(
-            f"{item['matched_skill']} -> "
-            f"{item['required_skill']} "
-            f"(score: {item['similarity']})"
-        )
-
-    print("\nSEMANTIC RELATIONS:")
-    for item in analysis["semantic_relations"]:
-        print(
-            f"{item['related_skill']} -> "
-            f"{item['required_skill']} "
-            f"(score: {item['similarity']})"
-        )
-
-    print("\nUNMATCHED / LOW SIMILARITY:")
-    for item in analysis["unmatched_skills"]:
-        print(
-            f"{item['required_skill']} "
-            f"<- best candidate: {item['best_candidate']} "
-            f"(score: {item['similarity']})"
-        )
+    print(result)
