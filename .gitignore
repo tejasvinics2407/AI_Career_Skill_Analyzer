@@ -3,5 +3,6 @@ __pycache__/
 *.pyc
 *.db
 .env
-uploads/
+uploads/*
+!uploads/sample_resume.pdf
 .streamlit/

@@ -9,7 +9,9 @@ from database.models import (
     Student,
     SkillRecord,
     AssessmentResult,
-    LearningProgress
+    LearningProgress,
+    GeneratedQuiz,
+    LearningTopicProgress
 )
 
 
@@ -30,3 +32,5 @@ print("- students")
 print("- skill_records")
 print("- assessment_results")
 print("- learning_progress")
+print("- generated_quizzes")
+print("- learning_topic_progress")
