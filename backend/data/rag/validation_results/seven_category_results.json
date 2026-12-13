@@ -1,0 +1,882 @@
+{
+    "Business & Management": {
+        "query": "I have experience in project management, recruitment, stakeholder communication, Excel and business analysis.",
+        "recommendation_count": 5,
+        "recommendations": [
+            {
+                "job_id": "14496",
+                "title": "Full-Cycle Oil & Gas Recruiter ",
+                "category": "Business & Management",
+                "seniority": "Not specified",
+                "semantic_score": 0.4286,
+                "skill_score": 0.3833,
+                "final_score": 0.4105,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [
+                    {
+                        "skill": "recruitment",
+                        "evidence": "recruiting outreach and networking",
+                        "score": 0.95
+                    },
+                    {
+                        "skill": "stakeholder communication",
+                        "evidence": "written and oral communication skills",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "10350",
+                "title": " Business Analyst (Permanent-Manager level)",
+                "category": "Business & Management",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.5054,
+                "skill_score": 0.2333,
+                "final_score": 0.3966,
+                "exact_matches": [
+                    {
+                        "skill": "business analysis",
+                        "evidence": "business analysis",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "12726",
+                "title": "Quantitative Associate",
+                "category": "Finance & Banking",
+                "seniority": "Early Career",
+                "semantic_score": 0.3459,
+                "skill_score": 0.2917,
+                "final_score": 0.3242,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    },
+                    {
+                        "skill": "excel",
+                        "evidence": "excel",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [
+                    {
+                        "skill": "stakeholder communication",
+                        "evidence": "written and oral communication skills",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11564",
+                "title": "Content Marketing Internship",
+                "category": "Marketing, Design & Media",
+                "seniority": "Internship",
+                "semantic_score": 0.4485,
+                "skill_score": 0.1333,
+                "final_score": 0.3224,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    },
+                    {
+                        "skill": "excel",
+                        "evidence": "excel",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "4620",
+                "title": "Recruiting Intern",
+                "category": "Business & Management",
+                "seniority": "Internship",
+                "semantic_score": 0.3338,
+                "skill_score": 0.3,
+                "final_score": 0.3203,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    },
+                    {
+                        "skill": "excel",
+                        "evidence": "excel",
+                        "score": 0.4
+                    },
+                    {
+                        "skill": "recruitment",
+                        "evidence": "recruitment",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            }
+        ],
+        "data_notice": "These are historical dataset-based role matches, not verified current vacancies."
+    },
+    "Marketing, Design & Media": {
+        "query": "I have skills in digital marketing, SEO, social media management, content creation and Google Analytics.",
+        "recommendation_count": 5,
+        "recommendations": [
+            {
+                "job_id": "10454",
+                "title": "Digital Analytics and Strategy Manager",
+                "category": "Marketing, Design & Media",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.3652,
+                "skill_score": 0.6,
+                "final_score": 0.4591,
+                "exact_matches": [
+                    {
+                        "skill": "digital marketing",
+                        "evidence": "digital marketing",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "google analytics",
+                        "evidence": "google analytics",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "seo",
+                        "evidence": "seo",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "2208",
+                "title": "Junior Digital Account / Project Manager",
+                "category": "Marketing, Design & Media",
+                "seniority": "Early Career",
+                "semantic_score": 0.379,
+                "skill_score": 0.38,
+                "final_score": 0.3794,
+                "exact_matches": [],
+                "related_matches": [
+                    {
+                        "skill": "digital marketing",
+                        "evidence": "search & social marketing",
+                        "score": 0.95
+                    },
+                    {
+                        "skill": "seo",
+                        "evidence": "search & social marketing",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11564",
+                "title": "Content Marketing Internship",
+                "category": "Marketing, Design & Media",
+                "seniority": "Internship",
+                "semantic_score": 0.4846,
+                "skill_score": 0.19,
+                "final_score": 0.3668,
+                "exact_matches": [],
+                "related_matches": [
+                    {
+                        "skill": "content creation",
+                        "evidence": "content design",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "9592",
+                "title": "Growth / Online Marketing Specialist",
+                "category": "Marketing, Design & Media",
+                "seniority": "Not specified",
+                "semantic_score": 0.317,
+                "skill_score": 0.4,
+                "final_score": 0.3502,
+                "exact_matches": [
+                    {
+                        "skill": "digital marketing",
+                        "evidence": "digital marketing",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [
+                    {
+                        "skill": "social media management",
+                        "evidence": "social media platforms management",
+                        "score": 1.0
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "6729",
+                "title": "Editorial and Community Internship (Paid)",
+                "category": "Marketing, Design & Media",
+                "seniority": "Internship",
+                "semantic_score": 0.3002,
+                "skill_score": 0.2,
+                "final_score": 0.2601,
+                "exact_matches": [
+                    {
+                        "skill": "social media management",
+                        "evidence": "social media management",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            }
+        ],
+        "data_notice": "These are historical dataset-based role matches, not verified current vacancies."
+    },
+    "Engineering & Manufacturing": {
+        "query": "I have knowledge of PLCs, instrumentation, troubleshooting, preventive maintenance and industrial electrical systems.",
+        "recommendation_count": 5,
+        "recommendations": [
+            {
+                "job_id": "10670",
+                "title": "Electrical and Instrumentation Maintenance Supervisor",
+                "category": "Engineering & Manufacturing",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.3753,
+                "skill_score": 0.7375,
+                "final_score": 0.5202,
+                "exact_matches": [
+                    {
+                        "skill": "instrumentation",
+                        "evidence": "instrumentation",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "troubleshooting",
+                        "evidence": "troubleshooting",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [
+                    {
+                        "skill": "industrial electrical systems",
+                        "evidence": "industrial electrical",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "15073",
+                "title": "Reliability Team Leader - Six Sigma KPI RCA - Tyler, TX",
+                "category": "Engineering & Manufacturing",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.3488,
+                "skill_score": 0.25,
+                "final_score": 0.3093,
+                "exact_matches": [
+                    {
+                        "skill": "preventive maintenance",
+                        "evidence": "preventive maintenance",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "8959",
+                "title": "EHS Manager",
+                "category": "Engineering & Manufacturing",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.3731,
+                "skill_score": 0.0,
+                "final_score": 0.2239,
+                "exact_matches": [],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "12811",
+                "title": "Mechanical Supplier Quality Engineer - ASQ NDT ISO Six Sigma - FL",
+                "category": "Engineering & Manufacturing",
+                "seniority": "Not specified",
+                "semantic_score": 0.3287,
+                "skill_score": 0.0,
+                "final_score": 0.1972,
+                "exact_matches": [],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "10350",
+                "title": " Business Analyst (Permanent-Manager level)",
+                "category": "Business & Management",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.2354,
+                "skill_score": 0.0,
+                "final_score": 0.1413,
+                "exact_matches": [],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            }
+        ],
+        "data_notice": "These are historical dataset-based role matches, not verified current vacancies."
+    },
+    "Finance & Banking": {
+        "query": "I have knowledge of finance, financial modelling, Excel, financial reporting and quantitative analysis.",
+        "recommendation_count": 5,
+        "recommendations": [
+            {
+                "job_id": "12726",
+                "title": "Quantitative Associate",
+                "category": "Finance & Banking",
+                "seniority": "Early Career",
+                "semantic_score": 0.3809,
+                "skill_score": 0.66,
+                "final_score": 0.4926,
+                "exact_matches": [
+                    {
+                        "skill": "excel",
+                        "evidence": "excel",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [
+                    {
+                        "skill": "financial data analysis",
+                        "evidence": "empirical analysis using large data sets",
+                        "score": 0.95
+                    },
+                    {
+                        "skill": "financial modelling",
+                        "evidence": "develop robust financial models",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "quantitative analysis",
+                        "evidence": "numerical and statistical tools",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "8880",
+                "title": "Risk Supervisor",
+                "category": "Finance & Banking",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.3205,
+                "skill_score": 0.19,
+                "final_score": 0.2683,
+                "exact_matches": [],
+                "related_matches": [
+                    {
+                        "skill": "financial data analysis",
+                        "evidence": "financial analysis",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "1293",
+                "title": "Bookkeeper: FT & PT",
+                "category": "Finance & Banking",
+                "seniority": "Not specified",
+                "semantic_score": 0.2268,
+                "skill_score": 0.28,
+                "final_score": 0.2481,
+                "exact_matches": [
+                    {
+                        "skill": "excel",
+                        "evidence": "excel",
+                        "score": 0.4
+                    },
+                    {
+                        "skill": "financial reporting",
+                        "evidence": "financial reporting",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "10350",
+                "title": " Business Analyst (Permanent-Manager level)",
+                "category": "Business & Management",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.3039,
+                "skill_score": 0.0,
+                "final_score": 0.1823,
+                "exact_matches": [],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11564",
+                "title": "Content Marketing Internship",
+                "category": "Marketing, Design & Media",
+                "seniority": "Internship",
+                "semantic_score": 0.2456,
+                "skill_score": 0.08,
+                "final_score": 0.1794,
+                "exact_matches": [
+                    {
+                        "skill": "excel",
+                        "evidence": "excel",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            }
+        ],
+        "data_notice": "These are historical dataset-based role matches, not verified current vacancies."
+    },
+    "Education & Research": {
+        "query": "I have teaching skills, subject knowledge, classroom management, lesson planning and communication abilities.",
+        "recommendation_count": 5,
+        "recommendations": [
+            {
+                "job_id": "635",
+                "title": "THIS YEAR: Art Teacher (Part Time)",
+                "category": "Education & Research",
+                "seniority": "Not specified",
+                "semantic_score": 0.4799,
+                "skill_score": 0.59,
+                "final_score": 0.5239,
+                "exact_matches": [
+                    {
+                        "skill": "classroom management",
+                        "evidence": "classroom management",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "teaching",
+                        "evidence": "teaching",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [
+                    {
+                        "skill": "subject knowledge",
+                        "evidence": "strong content knowledge",
+                        "score": 0.95
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "1293",
+                "title": "Bookkeeper: FT & PT",
+                "category": "Finance & Banking",
+                "seniority": "Not specified",
+                "semantic_score": 0.3222,
+                "skill_score": 0.08,
+                "final_score": 0.2253,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11564",
+                "title": "Content Marketing Internship",
+                "category": "Marketing, Design & Media",
+                "seniority": "Internship",
+                "semantic_score": 0.3166,
+                "skill_score": 0.08,
+                "final_score": 0.2219,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "2208",
+                "title": "Junior Digital Account / Project Manager",
+                "category": "Marketing, Design & Media",
+                "seniority": "Early Career",
+                "semantic_score": 0.3042,
+                "skill_score": 0.08,
+                "final_score": 0.2145,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11865",
+                "title": "Interaction Designer",
+                "category": "Marketing, Design & Media",
+                "seniority": "Not specified",
+                "semantic_score": 0.3025,
+                "skill_score": 0.08,
+                "final_score": 0.2135,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            }
+        ],
+        "data_notice": "These are historical dataset-based role matches, not verified current vacancies."
+    },
+    "Healthcare & Life Sciences": {
+        "query": "I have knowledge of healthcare, pharmaceutical products, clinical information and medical product communication.",
+        "recommendation_count": 5,
+        "recommendations": [
+            {
+                "job_id": "17412",
+                "title": "Pharmaceutical Sales (West End/Baptist Hospital Area)",
+                "category": "Healthcare & Life Sciences",
+                "seniority": "Not specified",
+                "semantic_score": 0.4455,
+                "skill_score": 0.4,
+                "final_score": 0.4273,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11564",
+                "title": "Content Marketing Internship",
+                "category": "Marketing, Design & Media",
+                "seniority": "Internship",
+                "semantic_score": 0.339,
+                "skill_score": 0.4,
+                "final_score": 0.3634,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11865",
+                "title": "Interaction Designer",
+                "category": "Marketing, Design & Media",
+                "seniority": "Not specified",
+                "semantic_score": 0.2584,
+                "skill_score": 0.4,
+                "final_score": 0.3151,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "1806",
+                "title": "Lead UI/UX Designer",
+                "category": "Marketing, Design & Media",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.2508,
+                "skill_score": 0.4,
+                "final_score": 0.3105,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "10350",
+                "title": " Business Analyst (Permanent-Manager level)",
+                "category": "Business & Management",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.2328,
+                "skill_score": 0.4,
+                "final_score": 0.2997,
+                "exact_matches": [
+                    {
+                        "skill": "communication",
+                        "evidence": "communication",
+                        "score": 0.4
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            }
+        ],
+        "data_notice": "These are historical dataset-based role matches, not verified current vacancies."
+    },
+    "Technology & IT": {
+        "query": "I have experience with Python, SQL, JavaScript, database design, software testing and GIS.",
+        "recommendation_count": 5,
+        "recommendations": [
+            {
+                "job_id": "16105",
+                "title": "Software Engineer - GIS Specialist",
+                "category": "Technology & IT",
+                "seniority": "Not specified",
+                "semantic_score": 0.3903,
+                "skill_score": 1.0,
+                "final_score": 0.6342,
+                "exact_matches": [
+                    {
+                        "skill": "database design",
+                        "evidence": "database design",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "gis",
+                        "evidence": "gis",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "javascript",
+                        "evidence": "javascript",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "python",
+                        "evidence": "python",
+                        "score": 1.0
+                    },
+                    {
+                        "skill": "sql",
+                        "evidence": "sql",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [
+                    {
+                        "skill": "software testing",
+                        "evidence": "quality assurance testing",
+                        "score": 1.0
+                    }
+                ],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "9311",
+                "title": "Service Delivery Manager 2 ",
+                "category": "Business & Management",
+                "seniority": "Experienced / Leadership",
+                "semantic_score": 0.2283,
+                "skill_score": 0.1667,
+                "final_score": 0.2036,
+                "exact_matches": [
+                    {
+                        "skill": "sql",
+                        "evidence": "sql",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "9592",
+                "title": "Growth / Online Marketing Specialist",
+                "category": "Marketing, Design & Media",
+                "seniority": "Not specified",
+                "semantic_score": 0.2033,
+                "skill_score": 0.1667,
+                "final_score": 0.1887,
+                "exact_matches": [
+                    {
+                        "skill": "sql",
+                        "evidence": "sql",
+                        "score": 1.0
+                    }
+                ],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "2208",
+                "title": "Junior Digital Account / Project Manager",
+                "category": "Marketing, Design & Media",
+                "seniority": "Early Career",
+                "semantic_score": 0.3104,
+                "skill_score": 0.0,
+                "final_score": 0.1862,
+                "exact_matches": [],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            },
+            {
+                "job_id": "11564",
+                "title": "Content Marketing Internship",
+                "category": "Marketing, Design & Media",
+                "seniority": "Internship",
+                "semantic_score": 0.274,
+                "skill_score": 0.0,
+                "final_score": 0.1644,
+                "exact_matches": [],
+                "related_matches": [],
+                "foundation_matches": [],
+                "missing_record": false,
+                "verification_status": "Pending source and content review",
+                "is_current_vacancy": false
+            }
+        ],
+        "data_notice": "These are historical dataset-based role matches, not verified current vacancies."
+    }
+}
