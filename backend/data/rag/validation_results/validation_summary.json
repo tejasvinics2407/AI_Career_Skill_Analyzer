@@ -1,0 +1,51 @@
+[
+    {
+        "category": "Business & Management",
+        "status": "PASS",
+        "http_status": 200,
+        "recommendations": 5,
+        "response_time_seconds": 0.681
+    },
+    {
+        "category": "Marketing, Design & Media",
+        "status": "PASS",
+        "http_status": 200,
+        "recommendations": 5,
+        "response_time_seconds": 0.213
+    },
+    {
+        "category": "Engineering & Manufacturing",
+        "status": "PASS",
+        "http_status": 200,
+        "recommendations": 5,
+        "response_time_seconds": 0.22
+    },
+    {
+        "category": "Finance & Banking",
+        "status": "PASS",
+        "http_status": 200,
+        "recommendations": 5,
+        "response_time_seconds": 0.441
+    },
+    {
+        "category": "Education & Research",
+        "status": "PASS",
+        "http_status": 200,
+        "recommendations": 5,
+        "response_time_seconds": 0.093
+    },
+    {
+        "category": "Healthcare & Life Sciences",
+        "status": "PASS",
+        "http_status": 200,
+        "recommendations": 5,
+        "response_time_seconds": 0.072
+    },
+    {
+        "category": "Technology & IT",
+        "status": "PASS",
+        "http_status": 200,
+        "recommendations": 5,
+        "response_time_seconds": 0.148
+    }
+]
