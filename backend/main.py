@@ -1,7 +1,8 @@
 # =========================================================
 # AI CAREER SKILL TWIN - FASTAPI BACKEND
 # =========================================================
-
+from backend.data.rag.search_jobs import search_jobs
+from pydantic import BaseModel, Field
 from fastapi import FastAPI, UploadFile, File, Form, Depends
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
@@ -65,6 +66,9 @@ from database.progress_manager import (
 # =========================================================
 # CREATE FASTAPI APPLICATION
 # =========================================================
+class CareerRecommendationRequest(BaseModel):
+    query: str = Field(..., min_length=5, max_length=2000)
+    top_k: int = Field(default=5, ge=1, le=10)
 
 app = FastAPI(
     title="AI Career Skill Twin API",
@@ -72,6 +76,53 @@ app = FastAPI(
     version="1.0.0"
 )
 semantic_matcher = SemanticSkillMatcher()
+
+@app.post("/career-recommendations")
+def career_recommendations(payload: CareerRecommendationRequest):
+
+    try:
+        results = search_jobs(payload.query, top_k=payload.top_k)
+
+        recommendations = []
+
+        for result in results:
+            job = result["job"]
+
+            recommendations.append({
+                "job_id": str(job["job_id"]),
+                "title": str(job["title"]),
+                "category": str(job["review_category"]),
+                "seniority": str(job["seniority_label"]),
+                "semantic_score": round(result["semantic_score"], 4),
+                "skill_score": round(result["skill_score"], 4),
+                "final_score": round(result["final_score"], 4),
+                "exact_matches": result["exact"],
+                "related_matches": result["related"],
+                "foundation_matches": result["foundation"],
+                "missing_record": result["missing_record"],
+                "verification_status": str(
+                    job.get("verification_status", "Pending review")
+                ),
+                "is_current_vacancy": bool(
+                    job.get("is_current_vacancy", False)
+                )
+            })
+
+        return {
+            "query": payload.query,
+            "recommendation_count": len(recommendations),
+            "recommendations": recommendations,
+            "data_notice": (
+                "These are historical dataset-based role matches, "
+                "not verified current vacancies."
+            )
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Career recommendation search failed: {str(exc)}"
+        )
 
 
 # =========================================================
