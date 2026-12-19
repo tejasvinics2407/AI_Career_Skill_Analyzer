@@ -269,6 +269,20 @@ if st.session_state.analysis_result is not None:
     else:
         match_percentage = 0
 
+        # =====================================================
+    # GEMINI RESUME INTELLIGENCE
+    # =====================================================
+
+    st.header("🧠 Gemini Resume Intelligence")
+
+    gemini_analysis = result.get("gemini_analysis")
+
+    if gemini_analysis:
+        st.markdown(gemini_analysis)
+    else:
+        st.warning("Gemini analysis was not returned.")
+
+    st.divider()
 
     # =====================================================
     # CAREER ANALYSIS
